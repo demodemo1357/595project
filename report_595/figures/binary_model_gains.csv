@@ -1,0 +1,5 @@
+model,unit,comparison,precision,recall,accuracy,f1,auc
+BERT table + XGBoost,relative percent,against the column minimum,0.0,0.0,0.0,0.0,0.3059522742569376
+BERT table + LR,relative percent,against the column minimum,0.9310367850861478,0.8365019011406849,0.8365019011406849,0.8265372248228875,0.0
+BERT table + SVM,relative percent,against the column minimum,1.2318853815355801,0.9125475285171047,0.9125475285171047,0.8775172505331774,0.02231817279185755
+SFT BERT (BCE),relative percent,against the column minimum,4.328539778289753,4.258555133079844,4.258555133079844,4.256238395895684,3.791365503134192

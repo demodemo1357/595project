@@ -1,0 +1,138 @@
+{
+  "task": "binary",
+  "target": "source True/False label",
+  "outputs": 1,
+  "loss": "BCEWithLogitsLoss",
+  "epochs": 2,
+  "data_sha256": {
+    "train": "b8dd79c6fd61c4d3bdab4dafa2ef84971a0da4702c573a1949f003ee6ba29a29",
+    "validation": "742844b4b89389afb1d177c167d65eda9e95c18dc58a636c016dc384074c28c0",
+    "test": "46579088a91f3cf38c0c1343ec8d81b5285a9cdf7fe1bb18251acff086921f16"
+  },
+  "reported_splits": [
+    "test"
+  ],
+  "reported_metrics": [
+    "precision",
+    "recall",
+    "accuracy",
+    "f1",
+    "auc"
+  ],
+  "metric_average": "macro",
+  "auc_positive_label": "False (1)",
+  "baseline_transformer_layers": 0,
+  "baseline_features": "mean of fixed pretrained BERT word-table lookups, content tokens only",
+  "baseline_metrics_sha256": "106c960643223c2e2158fb0f1174dc3949f3dc5a69ac1947c10c13ff78114291",
+  "xgboost_metrics_sha256": "88309829d8475225e3d186d97c93a3261cd64e2b41ea18b1ea6f7dae8a39dea2",
+  "row_order": "ascending test F1",
+  "plot_order": "ascending score within each metric",
+  "model_metrics_sha256": "f53211507009aaf2f25eeccaff8f30e0ee38ecb35c114536abe611ac013065f5",
+  "prediction_rows_checked": 6288,
+  "sources": [
+    {
+      "model": "BERT table + LR",
+      "prediction_sha256": "af23c942c1ea8a212a5ed9538769445e7b81a32d658ecd518f2cd45ecee51a5f"
+    },
+    {
+      "model": "BERT table + SVM",
+      "prediction_sha256": "420e432d35daa8c4c015ffeb3eecfb182743c3bbba6ccd0716117bfd7568f190"
+    },
+    {
+      "model": "BERT table + XGBoost",
+      "prediction_sha256": "73ae21b0345483c4ced5efea3aa5121502163812495dc377b2abfa2043dcfea9"
+    },
+    {
+      "model": "SFT BERT (BCE)",
+      "prediction_sha256": "d835bc16c23f780c331cbf053ac4321269372d8cf0bf4161d60d5fd2d2ce76ac"
+    }
+  ],
+  "results": [
+    {
+      "model": "BERT table + XGBoost",
+      "task": "binary",
+      "split": "test",
+      "precision": 0.8373445296336862,
+      "recall": 0.8365139949109415,
+      "accuracy": 0.8365139949109415,
+      "f1": 0.8364133082124969,
+      "auc": 0.9239036834165323
+    },
+    {
+      "model": "BERT table + LR",
+      "task": "binary",
+      "split": "test",
+      "precision": 0.8451405152224825,
+      "recall": 0.8435114503816794,
+      "accuracy": 0.8435114503816794,
+      "f1": 0.8433265755582458,
+      "auc": 0.9210856010721986
+    },
+    {
+      "model": "BERT table + SVM",
+      "task": "binary",
+      "split": "test",
+      "precision": 0.8476596544873315,
+      "recall": 0.844147582697201,
+      "accuracy": 0.844147582697201,
+      "f1": 0.8437529792778169,
+      "auc": 0.9212911705482068
+    },
+    {
+      "model": "SFT BERT (BCE)",
+      "task": "binary",
+      "split": "test",
+      "precision": 0.8735893206802136,
+      "recall": 0.8721374045801527,
+      "accuracy": 0.8721374045801527,
+      "f1": 0.8720130525850186,
+      "auc": 0.9560073228055862
+    }
+  ],
+  "differences": {
+    "unit": "relative percent",
+    "reference": "minimum reported score per metric",
+    "rows": [
+      {
+        "model": "BERT table + XGBoost",
+        "unit": "relative percent",
+        "comparison": "against the column minimum",
+        "precision": 0.0,
+        "recall": 0.0,
+        "accuracy": 0.0,
+        "f1": 0.0,
+        "auc": 0.3059522742569376
+      },
+      {
+        "model": "BERT table + LR",
+        "unit": "relative percent",
+        "comparison": "against the column minimum",
+        "precision": 0.9310367850861478,
+        "recall": 0.8365019011406849,
+        "accuracy": 0.8365019011406849,
+        "f1": 0.8265372248228875,
+        "auc": 0.0
+      },
+      {
+        "model": "BERT table + SVM",
+        "unit": "relative percent",
+        "comparison": "against the column minimum",
+        "precision": 1.2318853815355801,
+        "recall": 0.9125475285171047,
+        "accuracy": 0.9125475285171047,
+        "f1": 0.8775172505331774,
+        "auc": 0.02231817279185755
+      },
+      {
+        "model": "SFT BERT (BCE)",
+        "unit": "relative percent",
+        "comparison": "against the column minimum",
+        "precision": 4.328539778289753,
+        "recall": 4.258555133079844,
+        "accuracy": 4.258555133079844,
+        "f1": 4.256238395895684,
+        "auc": 3.791365503134192
+      }
+    ]
+  }
+}
