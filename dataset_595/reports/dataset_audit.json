@@ -1,0 +1,202 @@
+{
+  "seed": 42,
+  "min_chars": 750,
+  "max_chars": 5000,
+  "english_confidence_min": 0.99,
+  "ascii_letter_fraction_min": 0.98,
+  "near_duplicate_method": "48-hash LSH plus >=0.85 Jaccard of word 4-shingles on human originals",
+  "raw_files": [
+    {
+      "file": "raw\\gossipcop\\HF-00000-of-00001-b7ad0013efd98ff4.parquet",
+      "sha256": "bff9dd158d9bcfd006ce708068c214bc24b802b2aa84e4ae989d865cdce7dcd0",
+      "bytes": 7393987,
+      "rows": 4084,
+      "url": "https://huggingface.co/datasets/Jinyan1/GossipCop/resolve/main/data/HF-00000-of-00001-b7ad0013efd98ff4.parquet"
+    },
+    {
+      "file": "raw\\gossipcop\\HR-00000-of-00001-043a35ac2a425b62.parquet",
+      "sha256": "c786b0ec4134f4e7aba1af36f54b2193ce249b5d53666b13fd731e7a3683c2ab",
+      "bytes": 17112456,
+      "rows": 8168,
+      "url": "https://huggingface.co/datasets/Jinyan1/GossipCop/resolve/main/data/HR-00000-of-00001-043a35ac2a425b62.parquet"
+    },
+    {
+      "file": "raw\\gossipcop\\MF-00000-of-00001-2d256f82f8c8e2dd.parquet",
+      "sha256": "cf26e1c8b7050cb17000489394f7f0c021db3fa1f2d0fc76a08a74a95aab36a9",
+      "bytes": 3830781,
+      "rows": 4084,
+      "url": "https://huggingface.co/datasets/Jinyan1/GossipCop/resolve/main/data/MF-00000-of-00001-2d256f82f8c8e2dd.parquet"
+    },
+    {
+      "file": "raw\\gossipcop\\MR-00000-of-00001-c9324d9fd00efb16.parquet",
+      "sha256": "80c8de3ebbdd2581937fd698f951f7c946a62277e826c5d988b2340f0b3a837b",
+      "bytes": 6886643,
+      "rows": 4169,
+      "url": "https://huggingface.co/datasets/Jinyan1/GossipCop/resolve/main/data/MR-00000-of-00001-c9324d9fd00efb16.parquet"
+    },
+    {
+      "file": "raw\\politifact\\HF-00000-of-00001-3310dd7e7f985d8b.parquet",
+      "sha256": "2c5c523272e41088fc5aebd2333ac254c6a50146a366ce7ccb97c368aeef87c0",
+      "bytes": 176116,
+      "rows": 97,
+      "url": "https://huggingface.co/datasets/Jinyan1/PolitiFact/resolve/main/data/HF-00000-of-00001-3310dd7e7f985d8b.parquet"
+    },
+    {
+      "file": "raw\\politifact\\HR-00000-of-00001-62355cc59d0eaf41.parquet",
+      "sha256": "85498c5dc96bf64f1025cfbf222cbc30225c0604b52965fc9cd54a76ec4bfde7",
+      "bytes": 1703427,
+      "rows": 194,
+      "url": "https://huggingface.co/datasets/Jinyan1/PolitiFact/resolve/main/data/HR-00000-of-00001-62355cc59d0eaf41.parquet"
+    },
+    {
+      "file": "raw\\politifact\\MF-00000-of-00001-76b8ff6de79a2e48.parquet",
+      "sha256": "484b586b446aa8fd0ea75eff3e61c519396ebd7eb0b0f8e89ad782aa20a6b5ed",
+      "bytes": 112688,
+      "rows": 97,
+      "url": "https://huggingface.co/datasets/Jinyan1/PolitiFact/resolve/main/data/MF-00000-of-00001-76b8ff6de79a2e48.parquet"
+    },
+    {
+      "file": "raw\\politifact\\MR-00000-of-00001-13e60e455a122412.parquet",
+      "sha256": "8658672e510a04c9513d1b7edac26993b2483a6bc9b05ab20ede86560efb7880",
+      "bytes": 388483,
+      "rows": 132,
+      "url": "https://huggingface.co/datasets/Jinyan1/PolitiFact/resolve/main/data/MR-00000-of-00001-13e60e455a122412.parquet"
+    }
+  ],
+  "filter_counts": {
+    "conflicting_label_components_removed": 15,
+    "gossipcop/HF/not_confident_english": 1,
+    "gossipcop/HF/outside_character_range": 1126,
+    "gossipcop/HF/passed_text_filters": 2956,
+    "gossipcop/HF/raw": 4084,
+    "gossipcop/HF/too_few_english_word_tokens": 1,
+    "gossipcop/HR/non_news_page": 1,
+    "gossipcop/HR/not_confident_english": 3,
+    "gossipcop/HR/outside_character_range": 2302,
+    "gossipcop/HR/passed_text_filters": 5862,
+    "gossipcop/HR/raw": 8168,
+    "gossipcop/MF/outside_character_range": 99,
+    "gossipcop/MF/passed_text_filters": 3985,
+    "gossipcop/MF/raw": 4084,
+    "gossipcop/MR/not_confident_english": 1,
+    "gossipcop/MR/outside_character_range": 375,
+    "gossipcop/MR/passed_text_filters": 3793,
+    "gossipcop/MR/raw": 4169,
+    "identical_human_ai_groups_removed": 27,
+    "near_duplicate_matches": 439,
+    "politifact/HF/outside_character_range": 28,
+    "politifact/HF/passed_text_filters": 69,
+    "politifact/HF/raw": 97,
+    "politifact/HR/non_news_page": 4,
+    "politifact/HR/outside_character_range": 125,
+    "politifact/HR/passed_text_filters": 65,
+    "politifact/HR/raw": 194,
+    "politifact/MF/outside_character_range": 4,
+    "politifact/MF/passed_text_filters": 93,
+    "politifact/MF/raw": 97,
+    "politifact/MR/non_news_page": 3,
+    "politifact/MR/outside_character_range": 32,
+    "politifact/MR/passed_text_filters": 97,
+    "politifact/MR/raw": 132,
+    "redundant_story_groups_removed": 305,
+    "unpaired_or_inconsistent_groups": 5256
+  },
+  "eligible_story_groups": {
+    "gossipcop": {
+      "false": 2631,
+      "true": 2734
+    },
+    "politifact": {
+      "true": 35,
+      "false": 64
+    }
+  },
+  "selected_groups_per_veracity": 2620,
+  "primary_rows": 10480,
+  "primary_story_groups": 5240,
+  "primary_class_counts": {
+    "ai_false": 2620,
+    "ai_true": 2620,
+    "human_false": 2620,
+    "human_true": 2620
+  },
+  "split_class_counts": {
+    "test": {
+      "ai_false": 393,
+      "ai_true": 393,
+      "human_false": 393,
+      "human_true": 393
+    },
+    "train": {
+      "ai_false": 1834,
+      "ai_true": 1834,
+      "human_false": 1834,
+      "human_true": 1834
+    },
+    "validation": {
+      "ai_false": 393,
+      "ai_true": 393,
+      "human_false": 393,
+      "human_true": 393
+    }
+  },
+  "external_rows": 198,
+  "external_class_counts": {
+    "ai_false": 64,
+    "ai_true": 35,
+    "human_false": 64,
+    "human_true": 35
+  },
+  "length_summary": {
+    "ai_false": {
+      "char_count": {
+        "min": 750,
+        "median": 1317.5,
+        "max": 3049
+      },
+      "word_count": {
+        "min": 120,
+        "median": 222.0,
+        "max": 479
+      }
+    },
+    "ai_true": {
+      "char_count": {
+        "min": 755,
+        "median": 1971.0,
+        "max": 4802
+      },
+      "word_count": {
+        "min": 128,
+        "median": 318.0,
+        "max": 821
+      }
+    },
+    "human_false": {
+      "char_count": {
+        "min": 750,
+        "median": 2026.5,
+        "max": 4983
+      },
+      "word_count": {
+        "min": 120,
+        "median": 347.0,
+        "max": 899
+      }
+    },
+    "human_true": {
+      "char_count": {
+        "min": 752,
+        "median": 2023.0,
+        "max": 4969
+      },
+      "word_count": {
+        "min": 119,
+        "median": 342.0,
+        "max": 896
+      }
+    }
+  },
+  "test_used_for_selection": false,
+  "label_origin": "Inherited upstream benchmark labels; no new claim-level factual annotation."
+}

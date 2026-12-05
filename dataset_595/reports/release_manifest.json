@@ -1,0 +1,10 @@
+{
+  "dataset_version": "ENVA-595-v1",
+  "primary_articles": 10480,
+  "files": {
+    "data/benchmark.csv": "3814e0761df6dfa6e291467a147d59a83a9131085a5e4fcf6d1af2682961d45a",
+    "data/test.csv": "46579088a91f3cf38c0c1343ec8d81b5285a9cdf7fe1bb18251acff086921f16",
+    "data/train.csv": "b8dd79c6fd61c4d3bdab4dafa2ef84971a0da4702c573a1949f003ee6ba29a29",
+    "data/validation.csv": "742844b4b89389afb1d177c167d65eda9e95c18dc58a636c016dc384074c28c0"
+  }
+}
