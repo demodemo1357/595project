@@ -18,6 +18,11 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 
 DATA = Path(os.environ.get("MISINFO_DATA_ROOT", ROOT.parent / "dataset_595" / "data")).resolve()
 TASKS = {"binary": ("misinformation_label", ["true", "false"])}
+DATA_HASHES = {
+    "train": "b8dd79c6fd61c4d3bdab4dafa2ef84971a0da4702c573a1949f003ee6ba29a29",
+    "validation": "742844b4b89389afb1d177c167d65eda9e95c18dc58a636c016dc384074c28c0",
+    "test": "46579088a91f3cf38c0c1343ec8d81b5285a9cdf7fe1bb18251acff086921f16",
+}
 
 
 def sha256(path):
@@ -37,12 +42,11 @@ def save_json(path, value):
 
 
 def load_data():
-    released = json.loads((DATA.parent / "reports" / "release_manifest.json").read_text())
     frames, hashes = {}, {}
     for name, expected in [("train", 7336), ("validation", 1572), ("test", 1572)]:
         p = DATA / (name + ".csv")
         hashes[name] = sha256(p)
-        if hashes[name] != released["files"]["data/" + name + ".csv"]:
+        if hashes[name] != DATA_HASHES[name]:
             raise ValueError("The frozen data file changed: " + name)
         frames[name] = pd.read_csv(p, dtype={"veracity": str})
         assert len(frames[name]) == expected

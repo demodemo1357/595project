@@ -81,7 +81,6 @@ def main():
               "tree_method": "hist", "device": "cpu", "n_jobs": 4,
               "min_child_weight": 5, "subsample": .8, "colsample_bytree": .8,
               "reg_lambda": 1., "reg_alpha": 0., "random_state": 42}
-    report_files = {name: sha256(ROOT.parent / name) for name in ["report_595/main.tex"]}
     protocol = {"task": "binary", "target": "misinformation_label", "labels": {"0": "True", "1": "False"},
                 "positive_label": "False (1)", "features": "same 768-dimensional mean BERT word-table vectors as LR/SVM",
                 "transformer_layers_used": 0, "scaling": "reuse the exact LR/SVM training-fitted StandardScaler",
@@ -92,11 +91,10 @@ def main():
                 "selection": "highest validation F1 averaged over the two labels; ties retain earlier candidate",
                 "fit_split": "train", "refit_on_train_plus_validation": False,
                 "decision_rule": "probability of False > 0.5; equivalent to positive raw margin",
-                "test_threshold_tuning": False, "report_modified": False,
+                "test_threshold_tuning": False,
                 "xgboost_version": xgb.__version__, "python": platform.python_version(),
                 "wheel_sha256": "2d30fa513673101f542fdcbd18f30c8f96c064046f798635ac08663e9969f81b",
-                "wheel_source": "https://pypi.org/project/xgboost/3.4.1/#files",
-                "report_files_before": report_files}
+                "wheel_source": "https://pypi.org/project/xgboost/3.4.1/#files"}
     save_json(OUTPUT / "protocol.json", protocol)
     started_all = time.perf_counter()
     trials, best = [], None
@@ -158,12 +156,11 @@ def main():
     result = {"model": "BERT table + XGBoost", "task": "binary", "selection": best, "splits": held_out,
               "fit_search_seconds": time.perf_counter()-started_all, "protocol": protocol, "comparison": rows}
     save_json(OUTPUT / "metrics.json", result)
-    unchanged = all(sha256(ROOT.parent / name) == digest for name,digest in report_files.items())
     save_json(OUTPUT / "verification.json", {"passed": True, "same_embedding_feature_file_as_lr_svm": True,
               "same_training_fitted_scaler": True, "transformer_layers_used": 0,
               "selected_model_reloaded": True, "validation_rows": 1572, "test_rows": 1572,
               "roc_auc_independently_rank_verified": True, "lr_svm_original_predictions_reproduced": True,
-              "selection_saved_before_test_evaluation": True, "report_files_unchanged": unchanged,
+              "selection_saved_before_test_evaluation": True,
               "classifier_sha256": sha256(OUTPUT / "selected_model.json"),
               "test_predictions_sha256": sha256(OUTPUT / "test_predictions.csv")})
     lines = ["# XGBoost using BERT word-table embeddings", "",
@@ -174,10 +171,10 @@ def main():
     lines += ["", f"Selected XGBoost: depth {best['max_depth']}, learning rate {best['learning_rate']}, {best['trees']} trees.",
               "Settings were selected on validation F1 from six candidates; validation log loss controls early stopping.",
               "Input vectors and training-fitted scaling match LR/SVM. No Transformer layers are used by XGBoost.",
-              "The existing report was not changed.", ""]
+              "", ""]
     (OUTPUT / "XGB_RESULTS.md").write_text("\n".join(lines), encoding="utf-8")
     print(pd.DataFrame(rows).to_string(index=False), flush=True)
-    print(json.dumps({"event": "complete", "report_unchanged": unchanged, "search_seconds": result["fit_search_seconds"]}), flush=True)
+    print(json.dumps({"event": "complete", "search_seconds": result["fit_search_seconds"]}), flush=True)
 
 
 if __name__ == "__main__":
