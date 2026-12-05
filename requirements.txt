@@ -13,4 +13,3 @@ huggingface-hub>=0.34,<1.0
 xgboost==3.4.1
 joblib==1.5.2
 threadpoolctl>=3.5
-matplotlib==3.10.6

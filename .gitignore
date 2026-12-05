@@ -7,7 +7,10 @@ __pycache__/
 dataset_595/raw/
 dataset_595/data/
 dataset_595/_vendor/
-dataset_595/reports/text_exclusions.csv
+dataset_595/reports/
+dataset_595/metadata/
+results/
+report_595/
 models_595/pretrained/
 models_595/cache/
 models_595/_vendor*/
