@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "dataset_checks_passed": 11,
+  "offline_binary_model_checks_passed": 2,
+  "portable_inference_checked_against_saved_models": [
+    {
+      "model": "lr",
+      "rows": 1572,
+      "all_predictions_match": true,
+      "f1": 0.8433265755582458,
+      "auc": 0.9210856010721986
+    },
+    {
+      "model": "svm",
+      "rows": 1572,
+      "all_predictions_match": true,
+      "f1": 0.8437529792778169,
+      "auc": 0.9212911705482068
+    },
+    {
+      "model": "xgb",
+      "rows": 1572,
+      "all_predictions_match": true,
+      "f1": 0.8364133082124969,
+      "auc": 0.9239036834165323
+    },
+    {
+      "model": "bert",
+      "rows": 1572,
+      "all_predictions_match": true,
+      "f1": 0.8720130525850186,
+      "auc": 0.9560073228055862
+    }
+  ],
+  "training_performed_during_packaging": false
+}

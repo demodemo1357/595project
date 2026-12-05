@@ -1,0 +1,108 @@
+{
+  "passed": true,
+  "protocol": {
+    "rows": 1572,
+    "split": "test",
+    "batch_size": 16,
+    "repeats": 3,
+    "warmup_batches_per_model": 5,
+    "max_tokens": 512,
+    "input": "cleaned article text in the saved test order",
+    "included": [
+      "tokenization",
+      "token truncation",
+      "word-table lookup and pooling for baselines",
+      "training-fitted feature scaling for baselines",
+      "input tensor creation for BERT",
+      "CPU-to-GPU and GPU-to-CPU transfers for BERT",
+      "model scoring",
+      "decision threshold"
+    ],
+    "excluded": [
+      "disk I/O",
+      "model loading",
+      "initial dataset cleaning",
+      "warmup",
+      "verification"
+    ],
+    "timing": "wall-clock perf_counter; CUDA synchronized before and after timed passes",
+    "summary": "median of three complete test passes",
+    "per_article": "amortized total test time divided by 1572; not single-request latency",
+    "baseline_device": "CPU",
+    "baseline_cpu_thread_limit": 4,
+    "bert_device": "CUDA",
+    "bert_precision": "bfloat16 autocast; float32 weights",
+    "cpu": "CPU",
+    "gpu": "GPU",
+    "python": "3.13.9",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "transformers": "4.57.6",
+    "xgboost": "3.4.1",
+    "tokenizers_parallelism": "false",
+    "test_sha256": "46579088a91f3cf38c0c1343ec8d81b5285a9cdf7fe1bb18251acff086921f16",
+    "model_sha256": {
+      "lr": "6e90ee2f878f5e7d39ef6d36f89e8ccf3c3b45191ee6c6db80c4d0918538840c",
+      "svm": "c06b95a1dd4cacb79b2e58f12984b5c18632a58daa16580ed30ea88ff020a55a",
+      "xgb": "cf7eb64e1991be363cd885acdb4b73a7a2e6a6d40be48ceb72975983f2f3f77d",
+      "bert": "f73f0ff311a1674d4ec2a0983456b5e6466ab1016ea389595b9104d9dbb83094"
+    },
+    "features_match_saved_test_vectors": true,
+    "token_ids_match_sft": true,
+    "training_performed": false
+  },
+  "results": [
+    {
+      "model": "BERT table + XGBoost",
+      "device": "CPU",
+      "test_seconds": 1.7942252999637276,
+      "milliseconds_per_article": 1.1413646946334144,
+      "articles_per_second": 876.1441498075966,
+      "runs_seconds": [
+        1.8382435999810696,
+        1.7942252999637276,
+        1.7531990001443774
+      ],
+      "saved_test_predictions_reproduced": true
+    },
+    {
+      "model": "BERT table + LR",
+      "device": "CPU",
+      "test_seconds": 2.054061699891463,
+      "milliseconds_per_article": 1.3066550253762488,
+      "articles_per_second": 765.3129407374008,
+      "runs_seconds": [
+        1.9839759999886155,
+        2.054061699891463,
+        2.054157800041139
+      ],
+      "saved_test_predictions_reproduced": true
+    },
+    {
+      "model": "BERT table + SVM",
+      "device": "CPU",
+      "test_seconds": 2.0305415000766516,
+      "milliseconds_per_article": 1.2916930662065214,
+      "articles_per_second": 774.1777254691215,
+      "runs_seconds": [
+        1.9573540999554098,
+        2.0305415000766516,
+        2.1186982998624444
+      ],
+      "saved_test_predictions_reproduced": true
+    },
+    {
+      "model": "SFT BERT (BCE)",
+      "device": "GPU",
+      "test_seconds": 7.109498200006783,
+      "milliseconds_per_article": 4.522581552167165,
+      "articles_per_second": 221.11265180410345,
+      "runs_seconds": [
+        7.109498200006783,
+        7.098536799894646,
+        7.1441624998115
+      ],
+      "saved_test_predictions_reproduced": true
+    }
+  ]
+}
