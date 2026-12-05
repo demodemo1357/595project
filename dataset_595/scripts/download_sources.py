@@ -1,19 +1,18 @@
-"""Download the exact eight upstream files, checking every byte against the build manifest."""
+"""Download and verify the upstream files needed to build the dataset."""
 import argparse
 import hashlib
 import json
 from pathlib import Path
 import urllib.request
+from source_files import SOURCE_FILES
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", type=Path, default=ROOT / "reports" / "dataset_audit.json")
-    args = parser.parse_args()
-    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-    for item in manifest["raw_files"]:
+    parser.parse_args()
+    for item in SOURCE_FILES:
         path = ROOT / item["file"]
         if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]:
             print(f"Verified existing {path.name}", flush=True)
