@@ -1,0 +1,14 @@
+transformers==5.2.0
+torch>=2.11
+peft==0.18.1
+accelerate==1.12.0
+huggingface-hub==1.3.0
+tokenizers==0.22.1
+safetensors==0.6.2
+numpy==2.4.4
+pandas==2.3.3
+scikit-learn==1.7.2
+joblib==1.5.2
+threadpoolctl>=3.5
+langdetect==1.0.9
+# Training used torch==2.11.0+cu130 from the official PyTorch CUDA 13.0 index.
