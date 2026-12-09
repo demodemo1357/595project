@@ -1,6 +1,6 @@
 __pycache__/
 *.py[cod]
-.venv/
+.venv*/
 .env
 .env.*
 !.env.example
@@ -18,6 +18,8 @@ models_595/embedding_table_comparison/
 models_595/xgboost_comparison/
 models_595/bce_bert/
 models_595/inference_benchmark/
+models_595/qwen_lora/*
+!models_595/qwen_lora/requirements.txt
 *.joblib
 *.safetensors
 *.pt
